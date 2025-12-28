@@ -180,7 +180,7 @@ private:
     PriceMapBuy _buyOrders;
     PriceMapSell _sellOrders;
     TradeCallback _tradeCallback;
-    struct IndexEntry { bool _isBuy; Price _price; PriceLevel::iterator _it; };
+    struct IndexEntry { bool _isBuy; Price _price; typename PriceLevel::iterator _it; };
     std::unordered_map<OrderID, IndexEntry> _orderIndex; // id -> (isBuy, price, iterator)
     OrderID _nextOrderId = 1;
 };
